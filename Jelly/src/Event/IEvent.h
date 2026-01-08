@@ -5,10 +5,7 @@
 #ifndef JELLY_IEVENT_H
 #define JELLY_IEVENT_H
 
-#include <sstream>
-#include <string>
-#include <functional>
-#include <algorithm>
+#include "jlpch.h"
 
 namespace jel {
 

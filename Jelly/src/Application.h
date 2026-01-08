@@ -5,7 +5,6 @@
 #ifndef JELLY_APPLICATION_H
 #define JELLY_APPLICATION_H
 
-#include <cstdio>
 
 namespace jel {
 

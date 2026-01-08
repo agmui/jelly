@@ -1,4 +1,12 @@
 load("@rules_cc//cc:cc_library.bzl", "cc_library")
+load("//Jelly:precompiled_headers.bzl", "precompiled_headers")
+
+precompiled_headers(
+    name = "pch",
+    main = "src/jlpch.h",
+    #   deps = [":libA", ":libB"],
+    #    copts = [],
+)
 
 cc_library(
     name = "JellyEngine",
@@ -19,6 +27,13 @@ cc_library(
         "src/JellyEntryPoint.h",
         "src/Log.h",
     ],
+    copts = [
+        "-Winvalid-pch",
+        "-Werror",
+    ],
     visibility = ["//JellyEditor:__pkg__"],
-    deps = ["@spdlog"],
+    deps = [
+        ":pch",
+        "@spdlog",
+    ],
 )

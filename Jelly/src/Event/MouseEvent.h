@@ -7,76 +7,78 @@
 
 #include "IEvent.h"
 #include "MouseCodes.h"
+#include "jlpch.h"
 
-namespace jel {
+namespace jel::Mouse {
 
-    namespace Mouse {
+    struct MouseMoveEvent : public IEvent {
+        double x, y;
 
-        struct MouseMoveEvent : public IEvent {
-            double x, y;
+        MouseMoveEvent(double x, double y) : x(x), y(y) {}
 
-            MouseMoveEvent(double x, double y) : x(x), y(y) {}
+        [[nodiscard]] std::string toString() const override {
+            std::stringstream sstream;
+            sstream << getEventType() << "( " << x << ", " << y << " )";
+            return sstream.str();
+        }
 
-            [[nodiscard]] std::string toString() const override {
-                std::stringstream sstream;
-                sstream << getEventType() << "( " << x << ", " << y << " )";
-                return sstream.str();
-            }
+        [[nodiscard]] int getCategoryFlags() const override { return EVENT_CATEGORY_MOUSE | EVENT_CATEGORY_INPUT; };
 
-            [[nodiscard]] int getCategoryFlags() const override { return EVENT_CATEGORY_MOUSE | EVENT_CATEGORY_INPUT; };
+        [[nodiscard]] inline EventType getEventType() const override { return EventType::MOUSE_MOVE; };
+    };
 
-            [[nodiscard]] inline EventType getEventType() const override { return EventType::MOUSE_MOVE; };
+    struct MouseButtonPressEvent : public IEvent {
+        MouseCode button;
+
+        explicit MouseButtonPressEvent(MouseCode button) : button(button) {}
+
+        [[nodiscard]] std::string toString() const override {
+            std::stringstream sstream;
+            sstream << getEventType() << "( " << MouseCodeToString(button) << " )"; //TODO: get button string
+            return sstream.str();
+        }
+
+        [[nodiscard]] int getCategoryFlags() const override {
+            return EVENT_CATEGORY_MOUSE_BUTTON | EVENT_CATEGORY_INPUT;
         };
 
-        struct MouseButtonPressEvent : public IEvent {
-            MouseCode button;
+        [[nodiscard]] inline EventType getEventType() const override { return EventType::MOUSE_BUTTON_PRESS; };
+    };
 
-            explicit MouseButtonPressEvent(MouseCode button) : button(button) {}
+    struct MouseButtonReleaseEvent : public IEvent {
 
-            [[nodiscard]] std::string toString() const override {
-                std::stringstream sstream;
-                sstream << getEventType() << "( " << MouseCodeToString(button) << " )"; //TODO: get button string
-                return sstream.str();
-            }
+        MouseCode button;
 
-            [[nodiscard]] int getCategoryFlags() const override { return EVENT_CATEGORY_MOUSE_BUTTON | EVENT_CATEGORY_INPUT; };
+        explicit MouseButtonReleaseEvent(MouseCode button) : button(button) {}
 
-            [[nodiscard]] inline EventType getEventType() const override { return EventType::MOUSE_BUTTON_PRESS; };
+        [[nodiscard]] std::string toString() const override {
+            std::stringstream sstream;
+            sstream << getEventType() << "( " << MouseCodeToString(button) << " )"; //TODO: get button string
+            return sstream.str();
+        }
+
+        [[nodiscard]] int getCategoryFlags() const override {
+            return EVENT_CATEGORY_MOUSE_BUTTON | EVENT_CATEGORY_INPUT;
         };
 
-        struct MouseButtonReleaseEvent : public IEvent {
+        [[nodiscard]] inline EventType getEventType() const override { return EventType::MOUSE_BUTTON_RELEASE; };
+    };
 
-            MouseCode button;
+    struct MouseScrollEvent : public IEvent {
+        double x_offset, y_offset;
 
-            explicit MouseButtonReleaseEvent(MouseCode button) : button(button) {}
+        MouseScrollEvent(double x_offset, double y_offset) : x_offset(x_offset), y_offset(y_offset) {}
 
-            [[nodiscard]] std::string toString() const override {
-                std::stringstream sstream;
-                sstream << getEventType() << "( " << MouseCodeToString(button) << " )"; //TODO: get button string
-                return sstream.str();
-            }
+        [[nodiscard]] std::string toString() const override {
+            std::stringstream sstream;
+            sstream << getEventType() << "( x_offset = " << x_offset << ", y_offset = " << y_offset << " )";
+            return sstream.str();
+        }
 
-            [[nodiscard]] int getCategoryFlags() const override { return EVENT_CATEGORY_MOUSE_BUTTON | EVENT_CATEGORY_INPUT; };
+        [[nodiscard]] int getCategoryFlags() const override { return EVENT_CATEGORY_MOUSE | EVENT_CATEGORY_INPUT; };
 
-            [[nodiscard]] inline EventType getEventType() const override { return EventType::MOUSE_BUTTON_RELEASE; };
-        };
-
-        struct MouseScrollEvent : public IEvent {
-            double x_offset, y_offset;
-
-            MouseScrollEvent(double x_offset, double y_offset) : x_offset(x_offset), y_offset(y_offset) {}
-
-            [[nodiscard]] std::string toString() const override {
-                std::stringstream sstream;
-                sstream << getEventType() << "( x_offset = " << x_offset << ", y_offset = " << y_offset << " )";
-                return sstream.str();
-            }
-
-            [[nodiscard]] int getCategoryFlags() const override { return EVENT_CATEGORY_MOUSE | EVENT_CATEGORY_INPUT; };
-
-            [[nodiscard]] inline EventType getEventType() const override { return EventType::MOUSE_SCROLL; };
-        };
-    } // mouse
-} // jel
+        [[nodiscard]] inline EventType getEventType() const override { return EventType::MOUSE_SCROLL; };
+    };
+} // jel::Mouse
 
 #endif //JELLY_MOUSEEVENT_H

@@ -6,8 +6,7 @@
 #define JELLY_WINDOWEVENT_H
 
 #include "IEvent.h"
-#include <sstream>
-#include <string>
+#include "jlpch.h"
 
 namespace jel {
 

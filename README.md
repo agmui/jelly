@@ -40,3 +40,7 @@ SHELL=/bin/bash gdbserver --once localhost:5006 bazel-bin/ ...
     * setup c++ 20 standard
     * fix --fission=no for debuging with spdlog
     * findout why spdlog `color_mode` must be `always` for clion or xterm to work
+    * fix toolchain setup for cross platform
+        * clang pcm(-fmodules)/gcc pch
+        * https://bazel.build/versions/8.5.0/extending/exec-groups
+        * https://bazel.build/versions/8.5.0/tutorials/ccp-toolchain-config#before-you-begin
