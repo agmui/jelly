@@ -1,0 +1,118 @@
+//
+// Created by agmui on 1/7/26.
+//
+
+#ifndef JELLY_IEVENT_H
+#define JELLY_IEVENT_H
+
+#include <sstream>
+#include <string>
+#include <functional>
+#include <algorithm>
+
+namespace jel {
+
+#define NORMALIZE(TOK) NORMALIZE_ ## TOK
+    // === auto gen enum and enum strings ===
+    // Source - https://codereview.stackexchange.com/questions/237410/macro-to-generate-an-enum-and-an-array-of-strings
+    // Posted by Lundin, modified by community. See post 'Timeline' for change history
+#define EVENT_LIST(X) \
+         /* input events */ \
+        X(KEY_PRESS) \
+        X(KEY_RELEASE) \
+        X(KEY_REPEAT) \
+         /* mouse events */ \
+        X(MOUSE_MOVE) \
+        X(MOUSE_BUTTON_PRESS) \
+        X(MOUSE_BUTTON_RELEASE) \
+        X(MOUSE_SCROLL)     \
+        /* TODO: controller */ \
+        /* Engine Event */ \
+        X(WINDOW_RESIZE) \
+        X(WINDOW_CLOSE) \
+        X(WINDOW_FOCUS) \
+        X(WINDOW_LOST_FOCUS) \
+        X(WINDOW_MOVED)\
+        /* app Event */ \
+        X(APP_TICK) \
+        X(APP_UPDATE) \
+        X(APP_RENDER)
+
+
+#define MAKE_ENUM(VAR) VAR,
+#define MAKE_STRINGS(VAR) #VAR,
+    enum struct EventType {
+        NONE = 0,
+        EVENT_LIST(MAKE_ENUM)
+    };
+    static constexpr const char *ErrorStr[] = {
+            "NONE",
+            EVENT_LIST(MAKE_STRINGS)
+    };
+    // ======================================
+
+    enum EventCategory {
+        EVENT_CATEGORY_NONE = 0,
+        EVENT_CATEGORY_APPLICATION = 1 << 0,
+        EVENT_CATEGORY_WINDOW = 1 << 1,
+        EVENT_CATEGORY_INPUT = 1 << 2,
+        EVENT_CATEGORY_KEYBOARD = 1 << 3,
+        EVENT_CATEGORY_MOUSE = 1 << 4,
+        EVENT_CATEGORY_MOUSE_BUTTON = 1 << 5,
+//        CONTROLLER = 1 << 6, // TODO:
+//        CONTROLLER_BUTTON = 1 << 7,
+//        CONTROLLER_JOYSTICK = 1 << 8,
+//        CONTROLLER_TRIGGER = 1 << 9,
+    };
+
+    inline std::ostream &operator<<(std::ostream &os, EventType type) {
+        std::string s(ErrorStr[static_cast<int>(type)]);
+        std::transform(s.begin(), s.end(), s.begin(), ::tolower);
+        return os << s;
+    }
+
+    struct IEvent { //TODO: make buffered / non blocking
+        bool is_Consumed = false;
+
+        [[nodiscard]] virtual int getCategoryFlags() const = 0;
+
+        [[nodiscard]] virtual EventType getEventType() const = 0;
+
+        [[nodiscard]] virtual const char *getName() const { return ErrorStr[static_cast<int>(getEventType())]; };
+
+        [[nodiscard]] virtual std::string toString() const {
+            auto s = std::string(getName());
+            std::transform(s.begin(), s.end(), s.begin(), ::tolower);
+            return s;
+        }
+
+        [[nodiscard]] inline bool isInCategory(EventCategory category) const { return getCategoryFlags() & category; }
+    };
+
+    inline std::ostream &operator<<(std::ostream &os, IEvent &e) {
+        return os << e.toString();
+    }
+
+/* TODO: decided if to keep this
+    class EventDispatcher {
+    public:
+        explicit EventDispatcher(IEvent &event) : m_Event(event) {}
+
+        template<typename T, typename F>
+        bool Dispatch(const F &func) {
+            if (m_Event.getEventType() == T::getStaticTypes()) {
+                m_Event.is_Consumed |= func(static_cast<T &>(m_Event));
+                return true;
+            }
+            return false;
+        }
+
+    private:
+        IEvent &m_Event;
+    };
+*/
+
+
+} // jel
+
+#endif //JELLY_IEVENT_H
