@@ -6,10 +6,13 @@
 #define JELLY_JELLYENTRYPOINT_H
 
 #include "Application.h"
+#include "Log.h"
 
 extern jel::Application *jel::CreateApplication();
 
 int main(int argc, char **argv) {
+    jel::Log::Init();
+
     auto app = jel::CreateApplication();
     app->Run();
     delete app;

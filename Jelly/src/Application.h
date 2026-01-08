@@ -5,7 +5,7 @@
 #ifndef JELLY_APPLICATION_H
 #define JELLY_APPLICATION_H
 
-#include <stdio.h>
+#include <cstdio>
 
 namespace jel {
 
@@ -16,7 +16,6 @@ namespace jel {
         ~Application() {}
 
         void Run() {
-            printf("hello Jelly\n");
         }
 
     };

@@ -1,1 +1,7 @@
+module(
+    name = "jelly-module",
+    version = "1.0",
+)
+
 bazel_dep(name = "rules_cc", version = "0.1.1")
+bazel_dep(name = "spdlog", version = "1.17.0")
