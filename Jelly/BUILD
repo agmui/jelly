@@ -1,10 +1,21 @@
 load("@rules_cc//cc:cc_library.bzl", "cc_library")
 load("//Jelly:precompiled_headers.bzl", "precompiled_headers")
 
+# needed to get precompiled_headers to work because Log.h is our lib
+cc_library(
+    name = "JellyLog",
+    srcs = ["src/Log.cpp"],
+    hdrs = ["src/Log.h"],
+    deps = ["@spdlog"],
+)
+
 precompiled_headers(
     name = "pch",
     main = "src/jlpch.h",
-    #   deps = [":libA", ":libB"],
+    deps = [
+        ":JellyLog",
+        "@glfw",
+    ],
     #    copts = [],
 )
 
@@ -12,7 +23,8 @@ cc_library(
     name = "JellyEngine",
     srcs = [
         "src/Application.cpp",
-        "src/Log.cpp",
+        "src/IWindow.cpp",
+        "src/Platform/Linux/GLFWLinux.cpp",
     ],
     hdrs = [
         "src/Application.h",
@@ -23,17 +35,26 @@ cc_library(
         "src/Event/MouseEvent.h",
         "src/Event/RenderEvent.h",
         "src/Event/WindowEvent.h",
+        "src/IWindow.h",
         "src/Jelly.h",
         "src/JellyEntryPoint.h",
-        "src/Log.h",
+        "src/Platform/Linux/GLFWLinux.h",
     ],
     copts = [
+        "-IJelly/src",
         "-Winvalid-pch",
         "-Werror",
     ],
+    defines = ["JEL_PLATFORM_LINUX"],
+    linkopts = [
+        "-lm",
+        "-lGL",  #TODO: maybe to prevent all this build from source with git submodules
+        "-lEGL",  # for wayland
+        "-lglut",
+        "-ldl",
+    ],  # needed for glfw
     visibility = ["//JellyEditor:__pkg__"],
     deps = [
         ":pch",
-        "@spdlog",
     ],
 )

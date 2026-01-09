@@ -21,7 +21,9 @@
 #include <algorithm>
 #include <thread>
 
-#include "Log.h"
+#include <GLFW/glfw3.h>
+
+#include "Log.h" //TODO: fix pch for adding own headers
 
 #ifdef JEL_PLATFORM_WINDOWS
     #define NOMINMAX // Prevent windows.h from defining min and max macros that conflict with std::min and std::max

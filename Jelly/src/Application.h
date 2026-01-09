@@ -5,17 +5,21 @@
 #ifndef JELLY_APPLICATION_H
 #define JELLY_APPLICATION_H
 
+#include "jlpch.h"
+#include "IWindow.h"
+
 
 namespace jel {
 
     class Application {
     public:
-        Application() {}
+        Application(const WindowProps& windowProps = {});
 
         ~Application() {}
 
-        void Run() {
-        }
+        void Run();
+    protected:
+        std::shared_ptr<IWindow> _Window;
 
     };
 
