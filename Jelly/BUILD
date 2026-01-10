@@ -16,6 +16,7 @@ precompiled_headers(
         ":JellyLog",
         "//Jelly/thirdparty/glad",
         "@glfw",
+        "@imgui",
     ],
     #    copts = [],
 )
@@ -25,6 +26,7 @@ cc_library(
     srcs = [
         "src/Application.cpp",
         "src/IWindow.cpp",
+        "src/ImGui/ImGuiLayer.cpp",
         "src/Layers/LayerStack.cpp",
         "src/Platform/Linux/GLFWLinux.cpp",
     ],
@@ -38,6 +40,7 @@ cc_library(
         "src/Event/RenderEvent.h",
         "src/Event/WindowEvent.h",
         "src/IWindow.h",
+        "src/ImGui/ImGuiLayer.h",
         "src/Jelly.h",
         "src/JellyEntryPoint.h",
         "src/Layers/ILayer.h",
