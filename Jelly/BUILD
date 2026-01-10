@@ -45,7 +45,10 @@ cc_library(
         "-Winvalid-pch",
         "-Werror",
     ],
-    defines = ["JEL_PLATFORM_LINUX"],
+    defines = [
+        "JELLY_DEBUG",
+        "JEL_PLATFORM_LINUX",
+    ],
     linkopts = [
         "-lm",
         "-lGL",  #TODO: maybe to prevent all this build from source with git submodules

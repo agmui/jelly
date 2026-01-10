@@ -37,12 +37,25 @@ namespace jel {
 
 
 #define MAKE_ENUM(VAR) VAR,
-#define MAKE_STRINGS(VAR) #VAR,
     enum struct EventType {
         NONE = 0,
         EVENT_LIST(MAKE_ENUM)
     };
-    static constexpr const char *ErrorStr[] = {
+
+#define MAKE_CASES(VAR) case EventType::VAR: return #VAR;
+
+    static const char *ErrorStrSwitch(EventType e) {
+        switch (e) {
+            case EventType::NONE:
+                return "NONE";
+            EVENT_LIST(MAKE_CASES)
+            default:
+                return "UNKNOWN";
+        }
+    }
+
+#define MAKE_STRINGS(VAR) #VAR,
+    constexpr const char *ErrorStr[] = {
             "NONE",
             EVENT_LIST(MAKE_STRINGS)
     };
@@ -63,53 +76,48 @@ namespace jel {
     };
 
     inline std::ostream &operator<<(std::ostream &os, EventType type) {
-        std::string s(ErrorStr[static_cast<int>(type)]);
+        std::string s(ErrorStrSwitch(type));
         std::transform(s.begin(), s.end(), s.begin(), ::tolower);
         return os << s;
     }
 
     struct IEvent { //TODO: make buffered / non blocking
-        bool is_Consumed = false;
 
         [[nodiscard]] virtual int getCategoryFlags() const = 0;
 
         [[nodiscard]] virtual EventType getEventType() const = 0;
 
-        [[nodiscard]] virtual const char *getName() const { return ErrorStr[static_cast<int>(getEventType())]; };
-
         [[nodiscard]] virtual std::string toString() const {
-            auto s = std::string(getName());
-            std::transform(s.begin(), s.end(), s.begin(), ::tolower);
-            return s;
+            std::stringstream sstream;
+            sstream << getEventType();
+            return sstream.str();
         }
 
         [[nodiscard]] inline bool isInCategory(EventCategory category) const { return getCategoryFlags() & category; }
-    };
 
-    inline std::ostream &operator<<(std::ostream &os, IEvent &e) {
-        return os << e.toString();
-    }
+        inline void consume() { m_IsConsumed = true; }
 
-/* TODO: decided if to keep this
-    class EventDispatcher {
-    public:
-        explicit EventDispatcher(IEvent &event) : m_Event(event) {}
-
-        template<typename T, typename F>
-        bool Dispatch(const F &func) {
-            if (m_Event.getEventType() == T::getStaticTypes()) {
-                m_Event.is_Consumed |= func(static_cast<T &>(m_Event));
-                return true;
-            }
-            return false;
-        }
+        [[nodiscard]] inline bool isConsumed() const { return m_IsConsumed; }
 
     private:
-        IEvent &m_Event;
+        bool m_IsConsumed = false;
     };
-*/
+
+    //Note: must be inline or else you will get a multiple definition linking error
+    inline std::ostream &operator<<(std::ostream &os, const IEvent &e) {
+        return os << "event: " << e.toString();
+    }
 
 
 } // jel
+
+// fmt v10 and above requires `fmt::formatter<T>` extends `fmt::ostream_formatter`.
+// See: https://github.com/fmtlib/fmt/issues/3318
+template<>
+struct fmt::formatter<jel::EventType> : fmt::ostream_formatter {
+};
+template<>
+struct fmt::formatter<jel::IEvent> : fmt::ostream_formatter {
+};
 
 #endif //JELLY_IEVENT_H

@@ -32,6 +32,8 @@ namespace jel {
 
         virtual void setTitle(const std::string &title) = 0;
 
+        virtual std::string &getTitle() = 0;
+
         [[nodiscard]] virtual int getWidth() const = 0;
 
         [[nodiscard]] virtual int getHeight() const = 0;
@@ -42,9 +44,20 @@ namespace jel {
 
         [[nodiscard]] virtual bool isVSync() const = 0;
 
-        virtual bool shouldClose() = 0; // checks the close flag of the window
+        /**
+         * checks the "close flag" of the window
+         * see setCloseFlag() for more detail
+         */
+        virtual bool shouldClose() = 0;
 
-        static std::shared_ptr<IWindow> createWindow(const WindowProps& windowProps);
+        /**
+         * decided whether on not to actually close window when WindowCloseEvent is received by setting "close flag"
+         * useful for if you need to prompt the user to save before exiting
+         * see onWindowClose() in Application.h for more detail
+         */
+        virtual void setCloseFlag(bool close) = 0;
+
+        static std::shared_ptr<IWindow> createWindow(const WindowProps &windowProps);
     };
 
 } // jel

@@ -11,9 +11,9 @@
 namespace jel {
 
     struct WindowResizeEvent : public IEvent {
-        unsigned int width, height;
+        int width, height;
 
-        WindowResizeEvent(unsigned int width, unsigned int height) : width(width), height(height) {}
+        WindowResizeEvent(int width, int height) : width(width), height(height) {}
 
         [[nodiscard]] std::string toString() const override {
             std::stringstream sstream;

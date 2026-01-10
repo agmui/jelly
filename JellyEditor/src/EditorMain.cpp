@@ -10,7 +10,7 @@ namespace jel {
     class JellyEditor : public Application {
 
     public:
-        JellyEditor() {}
+        JellyEditor() : Application({"Jelly Editor!"}) {}
 
         ~JellyEditor() {}
     };

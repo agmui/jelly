@@ -10,7 +10,9 @@
 #include "jlpch.h"
 
 
-namespace jel::Key {
+namespace jel {
+
+    using namespace Key;
 
     struct KeyEvent : public IEvent {
         KeyCode keyCode;
@@ -18,7 +20,11 @@ namespace jel::Key {
 
         [[nodiscard]] std::string toString() const override {
             std::stringstream sstream;
-            sstream << getEventType() << "( " << KeyCodeToString(keyCode) << " )";
+            // use switch to not affect cache
+            sstream << getEventType() << "( " << KeyCodeToStringSwitch(keyCode)
+                    << ((keyCtrl) ? "+ctrl" : "") << ((keyShift) ? "+shift" : "") << ((keyAlt) ? "+alt" : "")
+                    << ((keySuper) ? "+super" : "")
+                    << " )";
             return sstream.str();
         }
 
@@ -45,20 +51,22 @@ namespace jel::Key {
                 : KeyEvent(keyCode, ctrl, shift, alt, super) {}
 
         [[nodiscard]] inline EventType getEventType() const override { return EventType::KEY_RELEASE; };
+
+        // KeyReleaseEvent needs to have a different toString because when a chord is pressed down and then one key
+        // is lifted all the active modifiers still print out
+        [[nodiscard]] std::string toString() const override {
+            std::stringstream sstream;
+            // use switch to not affect cache
+            sstream << getEventType() << "( " << KeyCodeToStringSwitch(keyCode) << " )";
+            return sstream.str();
+        }
     };
 
     struct KeyRepeatEvent : public KeyEvent {
-        int repeat;
 
-        KeyRepeatEvent(KeyCode keyCode, bool ctrl, bool shift, bool alt, bool super, int repeat = 0)
-                : KeyEvent(keyCode, ctrl, shift, alt, super), repeat(repeat) {}
+        KeyRepeatEvent(KeyCode keyCode, bool ctrl, bool shift, bool alt, bool super)
+                : KeyEvent(keyCode, ctrl, shift, alt, super) {}
 
-
-        [[nodiscard]] std::string toString() const override {
-            std::stringstream sstream;
-            sstream << getEventType() << "( " << KeyCodeToString(keyCode) << " , repeat = " << repeat << " )";
-            return sstream.str();
-        }
 
         [[nodiscard]] inline EventType getEventType() const override { return EventType::KEY_REPEAT; };
     };

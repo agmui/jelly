@@ -6,8 +6,10 @@
 #define JELLY_GLFWLINUX_H
 
 #include "IWindow.h"
+#include "Event/KeyEvent.h"
+#include "Event/MouseEvent.h"
+#include "Event/WindowEvent.h"
 #include "jlpch.h"
-#include "Jelly/src/IWindow.h"
 
 namespace jel {
 
@@ -21,17 +23,26 @@ namespace jel {
 
         void setTitle(const std::string &title) override;
 
+        std::string &getTitle() override;
+
         [[nodiscard]] int getWidth() const override;
 
         [[nodiscard]] int getHeight() const override;
 
         void setEventCallback(const EventCallbackFn &callback) override;
 
+        void setWidthHeight(int width, int height) {
+            m_Width = width;
+            m_Height = height;
+        }
+
         void setVSync(bool enable) override;
 
         [[nodiscard]] bool isVSync() const override;
 
         bool shouldClose() override;
+
+        void setCloseFlag(bool close) override;
 
     private:
 
@@ -40,11 +51,29 @@ namespace jel {
         bool m_VSync{};
         std::string m_Title;
 
-        EventCallbackFn eventCallback;
+        EventCallbackFn dispatchEvent;
 
-        GLFWwindow* m_Window{};
+        GLFWwindow *m_Window{};
 
         bool init(const WindowProps &windowProps);
+
+
+        // These are callback methods called by GLFW when an event occurs.
+        // GLFW requires all these functions to be static. all these functions call dispatchEvent
+
+        static void GLFWKeyCallback(GLFWwindow *window, int key, int scancode, int action, int mods);
+
+        static void GLFWMousePositionCallback(GLFWwindow *window, double xpos, double ypos);
+
+        static void GLFWMouseButtonCallback(GLFWwindow *window, int button, int action, int mods);
+
+        static void GLFWScrollCallback(GLFWwindow *window, double xoffset, double yoffset);
+
+        static void GLFWWindowResizeCallback(GLFWwindow *window, int width, int height);
+
+        static void GLFWWindowCloseCallback(GLFWwindow *window);
+
+        static void GLFWErrorCallback(int error_code, const char *description);
     };
 
 } // jel

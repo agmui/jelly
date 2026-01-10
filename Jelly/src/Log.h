@@ -8,6 +8,7 @@
 #define SPDLOG_ACTIVE_LEVEL SPDLOG_LEVEL_TRACE // allows for file and line no printing
 
 #include <spdlog/spdlog.h>
+#include <spdlog/fmt/ostr.h> // must be included to fix IEvent logging issue
 
 namespace jel {
 

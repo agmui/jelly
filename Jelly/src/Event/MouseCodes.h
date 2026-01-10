@@ -42,6 +42,20 @@ namespace Mouse {
     inline constexpr const char* MouseCodeToString(MouseCode mouseCode) {
         return MouseCodeToStr[mouseCode];
     }
+
+    inline constexpr const char* MouseCodeToStringSwitch(MouseCode mouseCode) {
+        switch (mouseCode) {
+            case mouse_button_1: return "mouse_left";
+            case mouse_button_2: return "mouse_right";
+            case mouse_button_3: return "mouse_middle";
+            case mouse_button_4: return "mouse_button_4";
+            case mouse_button_5: return "mouse_button_5";
+            case mouse_button_6: return "mouse_button_6";
+            case mouse_button_7: return "mouse_button_7";
+            case mouse_button_8: return "mouse_button_8";
+            default: return "Unknown";
+        }
+    }
 }
 
 }

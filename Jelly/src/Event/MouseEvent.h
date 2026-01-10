@@ -9,7 +9,9 @@
 #include "MouseCodes.h"
 #include "jlpch.h"
 
-namespace jel::Mouse {
+namespace jel {
+
+    using namespace Mouse;
 
     struct MouseMoveEvent : public IEvent {
         double x, y;
@@ -34,7 +36,8 @@ namespace jel::Mouse {
 
         [[nodiscard]] std::string toString() const override {
             std::stringstream sstream;
-            sstream << getEventType() << "( " << MouseCodeToString(button) << " )"; //TODO: get button string
+            // use switch to not affect cache
+            sstream << getEventType() << "( " << MouseCodeToStringSwitch(button) << " )"; //TODO: get button string
             return sstream.str();
         }
 
