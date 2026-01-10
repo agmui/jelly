@@ -16,26 +16,40 @@ namespace jel {
         while (!_Window->shouldClose()) {
             glClearColor(1, 0, 1, 1);
             glClear(GL_COLOR_BUFFER_BIT);
+
+            for (const auto &layer: m_LayerStack)
+                layer->onUpdate();
+
             _Window->onUpdate();
         }
 
     }
 
-    void Application::onEvent(IEvent &e) {
-        if (e.getEventType() == EventType::WINDOW_CLOSE) {
-            JEL_ENGINE_INFO("\"{}\" received {} ", _Window->getTitle(), e);
+    void Application::onEvent(IEvent &event) {
+        if (event.getEventType() == EventType::WINDOW_CLOSE) {
+            JEL_ENGINE_INFO("\"{}\" received {} ", _Window->getTitle(), event);
             bool close;
 #ifdef JELLY_DEBUG
-            close = onWindowClose(dynamic_cast<WindowCloseEvent &>(e));
+            close = onWindowClose(dynamic_cast<WindowCloseEvent &>(event));
 #elif JELLY_RELEASE
             close = onWindowClose(static_cast<WindowCloseEvent &>(e));
 #endif
             _Window->setCloseFlag(close);
         }
+
+        for (const auto &layer: m_LayerStack) {
+            event.consumed |= layer->onEvent(event);
+            if (event.consumed)
+                break;
+        }
     }
 
     bool Application::onWindowClose(WindowCloseEvent &e) {
         return true;
+    }
+
+    void Application::pushLayer(const std::shared_ptr<ILayer> &layer) {
+        m_LayerStack.pushLayer(layer);
     }
 
 } // jel

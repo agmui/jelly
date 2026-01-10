@@ -3,20 +3,35 @@
 //
 
 #include <Jelly.h>
-#include <iostream>
 
-namespace jel {
+using namespace jel;
+
+namespace jed {
+    class TestLayer : public ILayer {
+    public:
+        TestLayer() : ILayer("Example") {}
+
+        void onUpdate() override {
+        }
+
+        bool onEvent(IEvent &event) override {
+            JEL_TRACE(event);
+            return true;
+        }
+    };
 
     class JellyEditor : public Application {
 
     public:
-        JellyEditor() : Application({"Jelly Editor!"}) {}
+        JellyEditor() : Application({"Jelly Editor!"}) {
+            pushLayer(std::make_shared<TestLayer>());
+        }
 
-        ~JellyEditor() {}
+        ~JellyEditor() override {}
     };
 
-    Application *CreateApplication() {
-        return new JellyEditor();
-    }
+} // jed
 
-} // jel
+Application *jel::CreateApplication() {
+    return new jed::JellyEditor();
+}

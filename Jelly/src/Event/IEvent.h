@@ -95,12 +95,7 @@ namespace jel {
 
         [[nodiscard]] inline bool isInCategory(EventCategory category) const { return getCategoryFlags() & category; }
 
-        inline void consume() { m_IsConsumed = true; }
-
-        [[nodiscard]] inline bool isConsumed() const { return m_IsConsumed; }
-
-    private:
-        bool m_IsConsumed = false;
+        bool consumed = false;
     };
 
     //Note: must be inline or else you will get a multiple definition linking error

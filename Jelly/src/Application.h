@@ -8,7 +8,8 @@
 #include "IWindow.h"
 #include "Event/IEvent.h"
 #include "Event/WindowEvent.h"
-#include "jlpch.h"
+#include "Layers/ILayer.h"
+#include "Layers/LayerStack.h"
 
 
 namespace jel {
@@ -22,7 +23,9 @@ namespace jel {
         void Run();
 
         // Note: this function is interrupt based
-        void onEvent(IEvent& e);
+        void onEvent(IEvent& event);
+
+        void pushLayer(const std::shared_ptr<ILayer>& layer);
 
     protected:
         std::shared_ptr<IWindow> _Window;
@@ -36,6 +39,8 @@ namespace jel {
          * (results gets passed to IWindow::setCloseFlag())
          */
         virtual bool onWindowClose(WindowCloseEvent& e);
+    private:
+        LayerStack m_LayerStack;
     };
 
     //To be defined in CLIENT

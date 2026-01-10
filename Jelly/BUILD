@@ -24,6 +24,7 @@ cc_library(
     srcs = [
         "src/Application.cpp",
         "src/IWindow.cpp",
+        "src/Layers/LayerStack.cpp",
         "src/Platform/Linux/GLFWLinux.cpp",
     ],
     hdrs = [
@@ -38,6 +39,8 @@ cc_library(
         "src/IWindow.h",
         "src/Jelly.h",
         "src/JellyEntryPoint.h",
+        "src/Layers/ILayer.h",
+        "src/Layers/LayerStack.h",
         "src/Platform/Linux/GLFWLinux.h",
     ],
     copts = [

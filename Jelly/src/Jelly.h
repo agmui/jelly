@@ -6,6 +6,7 @@
 #define JELLY_JELLY_H
 
 #include "Application.h"
+#include "Layers/ILayer.h"
 #include "Log.h"
 
 // --- entry point ---
