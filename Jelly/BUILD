@@ -14,6 +14,7 @@ precompiled_headers(
     main = "src/jlpch.h",
     deps = [
         ":JellyLog",
+        "//Jelly/thirdparty/glad",
         "@glfw",
     ],
     #    copts = [],

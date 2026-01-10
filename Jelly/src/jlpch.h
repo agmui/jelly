@@ -21,7 +21,8 @@
 #include <algorithm>
 #include <thread>
 
-#include <GLFW/glfw3.h>
+#include <glad/glad.h>
+#include <GLFW/glfw3.h> // must be after glad
 
 #include "Log.h" //TODO: fix pch for adding own headers
 

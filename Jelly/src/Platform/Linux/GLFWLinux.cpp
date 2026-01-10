@@ -37,6 +37,7 @@ namespace jel {
         m_Title = windowProps.title;
 
         glfwMakeContextCurrent(m_Window);
+        if (!gladLoadGLLoader((GLADloadproc) glfwGetProcAddress)) JEL_ENGINE_CRITICAL("Failed to initialize Glad!");
         glfwSetWindowUserPointer(m_Window, this);
 
         setVSync(windowProps.VSync); // Note: must be after glfwMakeContextCurrent
