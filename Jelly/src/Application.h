@@ -16,16 +16,20 @@ namespace jel {
 
     class Application {
     public:
-        Application(const WindowProps& windowProps = {});
+        Application(const WindowProps &windowProps = {});
 
         virtual ~Application() = default;
 
         void Run();
 
         // Note: this function is interrupt based
-        void onEvent(IEvent& event);
+        void onEvent(IEvent &event);
 
-        void pushLayer(const std::shared_ptr<ILayer>& layer);
+        void pushLayer(const std::shared_ptr<ILayer> &layer);
+
+        static inline Application &Get() { return *s_Instance; }
+
+        inline IWindow& getWindow() { return *_Window.get(); }
 
     protected:
         std::shared_ptr<IWindow> _Window;
@@ -38,9 +42,11 @@ namespace jel {
          * return value determines where or not to actually close the window
          * (results gets passed to IWindow::setCloseFlag())
          */
-        virtual bool onWindowClose(WindowCloseEvent& e);
+        virtual bool onWindowClose(WindowCloseEvent &e);
+
     private:
         LayerStack m_LayerStack;
+        static Application *s_Instance;// TODO: refactor application being a singleton out
     };
 
     //To be defined in CLIENT

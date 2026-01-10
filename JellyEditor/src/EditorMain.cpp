@@ -25,6 +25,7 @@ namespace jed {
     public:
         JellyEditor() : Application({"Jelly Editor!"}) {
             pushLayer(std::make_shared<TestLayer>());
+            pushLayer(std::make_shared<ImGuiLayer>());
         }
 
         ~JellyEditor() override {}

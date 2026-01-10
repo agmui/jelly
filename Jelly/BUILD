@@ -29,6 +29,7 @@ cc_library(
         "src/ImGui/ImGuiLayer.cpp",
         "src/Layers/LayerStack.cpp",
         "src/Platform/Linux/GLFWLinux.cpp",
+        "src/Platform/OpenGL/imgui_impl_opengl3.cpp",
     ],
     hdrs = [
         "src/Application.h",
@@ -46,6 +47,7 @@ cc_library(
         "src/Layers/ILayer.h",
         "src/Layers/LayerStack.h",
         "src/Platform/Linux/GLFWLinux.h",
+        "src/Platform/OpenGL/imgui_impl_opengl3.h",
     ],
     copts = [
         "-IJelly/src",

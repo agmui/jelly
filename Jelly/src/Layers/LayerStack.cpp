@@ -19,6 +19,7 @@ namespace jel {
 #ifdef JELLY_DEBUG
         if (before == layer.use_count()) JEL_ENGINE_CRITICAL("emplace_back did not work");
 #endif
+        layer->onAttach();
     }
 
     void LayerStack::popLayer(const std::shared_ptr<ILayer> &layer) {

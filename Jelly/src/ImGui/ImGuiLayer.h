@@ -23,7 +23,8 @@ namespace jel {
 
         bool onEvent(IEvent &event) override;
 
-    public:
+    private:
+        float m_Time = 0;
 
     };
 

@@ -5,7 +5,12 @@
 #include "Application.h"
 
 namespace jel {
+
+    Application* Application::s_Instance = nullptr;
+
     Application::Application(const WindowProps &windowProps) {
+        if(s_Instance) JEL_ENGINE_CRITICAL("Application already exists!");
+        s_Instance = this;
         _Window = IWindow::createWindow(windowProps);
         _Window->setEventCallback([this](auto &&PH1) { onEvent(std::forward<decltype(PH1)>(PH1)); });
     }

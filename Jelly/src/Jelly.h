@@ -8,6 +8,7 @@
 #include "Application.h"
 #include "Layers/ILayer.h"
 #include "Log.h"
+#include "ImGui/ImGuiLayer.h"
 
 // --- entry point ---
 #include "JellyEntryPoint.h"
