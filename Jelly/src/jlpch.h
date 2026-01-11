@@ -25,6 +25,7 @@
 #include <GLFW/glfw3.h> // must be after glad
 
 #include "Log.h" //TODO: fix pch for adding own headers
+#include "Asserts.h"
 
 #ifdef JEL_PLATFORM_WINDOWS
     #define NOMINMAX // Prevent windows.h from defining min and max macros that conflict with std::min and std::max

@@ -3,9 +3,12 @@ load("//Jelly:precompiled_headers.bzl", "precompiled_headers")
 
 # needed to get precompiled_headers to work because Log.h is our lib
 cc_library(
-    name = "JellyLog",
+    name = "JellyUtils",
     srcs = ["src/Log.cpp"],
-    hdrs = ["src/Log.h"],
+    hdrs = [
+        "src/Asserts.h",
+        "src/Log.h",
+    ],
     deps = ["@spdlog"],
 )
 
@@ -13,7 +16,7 @@ precompiled_headers(
     name = "pch",
     main = "src/jlpch.h",
     deps = [
-        ":JellyLog",
+        ":JellyUtils",
         "//Jelly/thirdparty/glad",
         "@glfw",
         "@imgui",
