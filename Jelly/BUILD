@@ -19,6 +19,7 @@ precompiled_headers(
         ":JellyUtils",
         "//Jelly/thirdparty/glad",
         "@glfw",
+        "@glm",
         "@imgui",
     ],
     #    copts = [],
