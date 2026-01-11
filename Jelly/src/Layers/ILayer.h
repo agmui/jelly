@@ -22,12 +22,12 @@ namespace jel {
         virtual void onDetach() {}
 
         /**
-         * is in main event loop and is poll based
+         * Is in main event loop and is poll based
          */
         virtual void onUpdate() {}
 
         /**
-         * is interrupted based
+         * Is interrupted based,
          * return true if the event is to be consumed and false if not
          */
         virtual bool onEvent(IEvent &event) { return false; }

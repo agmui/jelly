@@ -18,6 +18,7 @@ namespace jel {
         X(KEY_PRESS) \
         X(KEY_RELEASE) \
         X(KEY_REPEAT) \
+        X(KEY_TYPED) \
          /* mouse events */ \
         X(MOUSE_MOVE) \
         X(MOUSE_BUTTON_PRESS) \
@@ -99,6 +100,7 @@ namespace jel {
     };
 
     //Note: must be inline or else you will get a multiple definition linking error
+//    template<class T, typename std::enable_if<std::is_base_of<IEvent, T>::value, int>::type = 0>
     inline std::ostream &operator<<(std::ostream &os, const IEvent &e) {
         return os << "event: " << e.toString();
     }

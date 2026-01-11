@@ -63,6 +63,8 @@ namespace jel {
 
         static void GLFWKeyCallback(GLFWwindow *window, int key, int scancode, int action, int mods);
 
+        static void GLFWCharCallback(GLFWwindow *window, unsigned int keycode);
+
         static void GLFWMousePositionCallback(GLFWwindow *window, double xpos, double ypos);
 
         static void GLFWMouseButtonCallback(GLFWwindow *window, int button, int action, int mods);

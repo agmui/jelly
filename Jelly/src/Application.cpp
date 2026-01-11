@@ -36,7 +36,7 @@ namespace jel {
             bool close;
 #ifdef JELLY_DEBUG
             close = onWindowClose(dynamic_cast<WindowCloseEvent &>(event));
-#elif JELLY_RELEASE
+#else
             close = onWindowClose(static_cast<WindowCloseEvent &>(e));
 #endif
             _Window->setCloseFlag(close);

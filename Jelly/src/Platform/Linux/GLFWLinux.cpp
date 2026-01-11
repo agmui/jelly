@@ -44,6 +44,7 @@ namespace jel {
 
         glfwSetWindowCloseCallback(m_Window, GLFWWindowCloseCallback);
         glfwSetKeyCallback(m_Window, GLFWKeyCallback);
+        glfwSetCharCallback(m_Window, GLFWCharCallback);
         glfwSetMouseButtonCallback(m_Window, GLFWMouseButtonCallback);
         glfwSetCursorPosCallback(m_Window, GLFWMousePositionCallback);
         glfwSetScrollCallback(m_Window, GLFWScrollCallback);
@@ -131,6 +132,13 @@ namespace jel {
             default:
                 JEL_ENGINE_CRITICAL("unknown GLFW key callback action!");
         }
+    }
+
+    void GLFWLinux::GLFWCharCallback(GLFWwindow *window, unsigned int keycode) {
+        auto *thisWindow = static_cast<GLFWLinux *>(glfwGetWindowUserPointer(window));
+
+        KeyTypedEvent e{keycode};
+        thisWindow->dispatchEvent(e);
     }
 
     void GLFWLinux::GLFWMousePositionCallback(GLFWwindow *window, double xpos, double ypos) {

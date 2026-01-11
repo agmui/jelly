@@ -71,6 +71,28 @@ namespace jel {
         [[nodiscard]] inline EventType getEventType() const override { return EventType::KEY_REPEAT; };
     };
 
+    // for now, specifically used for imgui
+    struct KeyTypedEvent : public IEvent {
+        explicit KeyTypedEvent(unsigned int keyCode)
+                : keyCode(keyCode) {}
+
+        unsigned int keyCode;
+
+        [[nodiscard]] inline EventType getEventType() const override { return EventType::KEY_TYPED; };
+
+        // KeyTypedEvent needs to have a different toString because when a chord is pressed down and then one key
+        // is lifted all the active modifiers still print out
+        [[nodiscard]] std::string toString() const override {
+            std::stringstream sstream;
+            // use switch to not affect cache
+            sstream << getEventType() << "( unicode = " << keyCode << " )"; //TODO: use fmt to print as unicode
+            return sstream.str();
+        }
+
+        [[nodiscard]] int getCategoryFlags() const override {
+            return EVENT_CATEGORY_KEYBOARD | EVENT_CATEGORY_INPUT;
+        };
+    };
 } // jel::Key
 
 #endif //JELLY_KEYEVENT_H

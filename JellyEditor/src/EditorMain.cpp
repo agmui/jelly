@@ -15,8 +15,7 @@ namespace jed {
         }
 
         bool onEvent(IEvent &event) override {
-            JEL_TRACE(event);
-            return true;
+            return false;
         }
     };
 
