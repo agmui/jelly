@@ -16,9 +16,7 @@ namespace jel {
         auto before = layer.use_count();
 #endif
         m_Layers.emplace_back(layer); // TODO: check if emplace_back works here
-#ifdef JELLY_DEBUG
-        if (before == layer.use_count()) JEL_ENGINE_CRITICAL("emplace_back did not work");
-#endif
+        JEL_ENGINE_ASSERT(before != layer.use_count(), "emplace_back did not work")
         layer->onAttach();
     }
 

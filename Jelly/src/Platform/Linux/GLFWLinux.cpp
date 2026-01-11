@@ -2,6 +2,8 @@
 // Created by agmui on 1/8/26.
 //
 
+#include "Input.h"
+#include "LinuxInput.h"
 #include "GLFWLinux.h"
 
 namespace jel {
@@ -11,6 +13,7 @@ namespace jel {
         init(windowProps); // TODO: maybe have client app call init instead of running in constructor
     }
 
+    Input *Input::s_Instance = new LinuxInput();
     bool GLFWLinux::init(const WindowProps &windowProps) {
         JEL_ENGINE_INFO("Creating window: \"{}\" ({},{}) VSync = {}", windowProps.title, windowProps.width,
                         windowProps.height, windowProps.VSync);
@@ -192,6 +195,10 @@ namespace jel {
 
     void GLFWLinux::GLFWErrorCallback(int error_code, const char *description) {
         JEL_ENGINE_ERROR("GLFW Error: ({}): {}", error_code, description);
+    }
+
+    void *GLFWLinux::getNativeWindow() const {
+        return m_Window;
     }
 
 

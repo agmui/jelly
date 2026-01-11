@@ -10,6 +10,7 @@
 #include "Event/WindowEvent.h"
 #include "Layers/ILayer.h"
 #include "Layers/LayerStack.h"
+#include "Input.h"
 
 
 namespace jel {

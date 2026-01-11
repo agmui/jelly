@@ -8,6 +8,11 @@
 #include "Application.h"
 #include "Layers/ILayer.h"
 #include "Log.h"
+
+#include "Input.h"
+#include "Event/KeyCodes.h"
+#include "Event/MouseCodes.h"
+
 #include "ImGui/ImGuiLayer.h"
 
 // --- entry point ---

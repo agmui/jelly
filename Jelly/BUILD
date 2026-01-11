@@ -32,6 +32,7 @@ cc_library(
         "src/ImGui/ImGuiLayer.cpp",
         "src/Layers/LayerStack.cpp",
         "src/Platform/Linux/GLFWLinux.cpp",
+        "src/Platform/Linux/LinuxInput.cpp",
         "src/Platform/OpenGL/imgui_impl_opengl3.cpp",
     ],
     hdrs = [
@@ -45,11 +46,13 @@ cc_library(
         "src/Event/WindowEvent.h",
         "src/IWindow.h",
         "src/ImGui/ImGuiLayer.h",
+        "src/Input.h",
         "src/Jelly.h",
         "src/JellyEntryPoint.h",
         "src/Layers/ILayer.h",
         "src/Layers/LayerStack.h",
         "src/Platform/Linux/GLFWLinux.h",
+        "src/Platform/Linux/LinuxInput.h",
         "src/Platform/OpenGL/imgui_impl_opengl3.h",
     ],
     copts = [

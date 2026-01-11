@@ -57,6 +57,8 @@ namespace jel {
          */
         virtual void setCloseFlag(bool close) = 0;
 
+        [[nodiscard]] virtual void* getNativeWindow() const = 0;
+
         static std::shared_ptr<IWindow> createWindow(const WindowProps &windowProps);
     };
 

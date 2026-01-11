@@ -17,6 +17,8 @@ namespace jel {
 
 
     void Application::Run() {
+        Input::Init();
+
         // main loop
         while (!_Window->shouldClose()) {
             glClearColor(1, 0, 1, 1);
@@ -25,6 +27,7 @@ namespace jel {
             for (const auto &layer: m_LayerStack)
                 layer->onUpdate();
 
+            JEL_ENGINE_TRACE("{}", Input::getMouseX());
             _Window->onUpdate();
         }
 

@@ -44,6 +44,7 @@ namespace jel {
 
         void setCloseFlag(bool close) override;
 
+        [[nodiscard]] void* getNativeWindow() const override;
     private:
 
         int m_PosX{}, m_PosY{}; // position of top left corner
