@@ -46,6 +46,8 @@ namespace jel {
         virtual bool onWindowClose(WindowCloseEvent &e);
 
     private:
+        unsigned int m_VertexArray{}, m_VertexBuffer{}, m_IndexBuffer{};
+
         std::shared_ptr<ImGuiLayer> _ImGuiLayer;
         static Application *s_Instance;// TODO: refactor application being a singleton out
     };

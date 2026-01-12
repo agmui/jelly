@@ -19,6 +19,14 @@ bazel run //JellyEditor:JellyEditor
 ./bazel-bin/JellyEditor/JellyEditor
 ```
 
+## linux specific details
+when developing in linux to use the Nvidia GPU drivers instead of the Intel ones add these to your env
+before running the program:
+```bash
+export __NV_PRIME_RENDER_OFFLOAD=1
+export __GLX_VENDOR_LIBRARY_NAME=nvidia
+```
+
 # Common errors
 
 * *gdbserver fish error*
