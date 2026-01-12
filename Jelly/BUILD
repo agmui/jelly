@@ -34,6 +34,7 @@ cc_library(
         "src/Layers/LayerStack.cpp",
         "src/Platform/Linux/GLFWLinux.cpp",
         "src/Platform/Linux/LinuxInput.cpp",
+        "src/Platform/OpenGL/OpenGLContext.cpp",
     ],
     hdrs = [
         "src/Application.h",
@@ -53,6 +54,8 @@ cc_library(
         "src/Layers/LayerStack.h",
         "src/Platform/Linux/GLFWLinux.h",
         "src/Platform/Linux/LinuxInput.h",
+        "src/Platform/OpenGL/OpenGLContext.h",
+        "src/Renderer/IGraphicsContext.h",
     ],
     copts = [
         "-IJelly/src",

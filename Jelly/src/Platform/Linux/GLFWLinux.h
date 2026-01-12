@@ -9,6 +9,8 @@
 #include "Event/KeyEvent.h"
 #include "Event/MouseEvent.h"
 #include "Event/WindowEvent.h"
+#include "Renderer/IGraphicsContext.h"
+#include "Platform/OpenGL/OpenGLContext.h"
 #include "jlpch.h"
 
 namespace jel {
@@ -55,6 +57,7 @@ namespace jel {
         EventCallbackFn dispatchEvent;
 
         GLFWwindow *m_Window{};
+        IGraphicsContext *m_Context;
 
         bool init(const WindowProps &windowProps);
 

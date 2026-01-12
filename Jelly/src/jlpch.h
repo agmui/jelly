@@ -24,6 +24,10 @@
 #include <glad/glad.h>
 #include <GLFW/glfw3.h> // must be after glad
 
+#include <imgui.h>
+#include <imgui_impl_glfw.h>
+#include <imgui_impl_opengl3.h>
+
 #include "Log.h" //TODO: fix pch for adding own headers
 #include "Asserts.h"
 

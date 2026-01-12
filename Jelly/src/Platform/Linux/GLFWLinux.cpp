@@ -39,8 +39,8 @@ namespace jel {
         m_VSync = windowProps.VSync;
         m_Title = windowProps.title;
 
-        glfwMakeContextCurrent(m_Window);
-        if (!gladLoadGLLoader((GLADloadproc) glfwGetProcAddress)) JEL_ENGINE_CRITICAL("Failed to initialize Glad!");
+        m_Context = new OpenGLContext(m_Window);
+        m_Context->init();
         glfwSetWindowUserPointer(m_Window, this);
 
         setVSync(windowProps.VSync); // Note: must be after glfwMakeContextCurrent
@@ -66,7 +66,7 @@ namespace jel {
 
     void GLFWLinux::onUpdate() {
         glfwPollEvents();
-        glfwSwapBuffers(m_Window);
+        m_Context->swapBuffers();
     }
 
     void GLFWLinux::setTitle(const std::string &title) {
