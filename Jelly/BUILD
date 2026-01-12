@@ -35,6 +35,7 @@ cc_library(
         "src/Platform/Linux/GLFWLinux.cpp",
         "src/Platform/Linux/LinuxInput.cpp",
         "src/Platform/OpenGL/OpenGLContext.cpp",
+        "src/Renderer/Shader.cpp",
     ],
     hdrs = [
         "src/Application.h",
@@ -56,6 +57,7 @@ cc_library(
         "src/Platform/Linux/LinuxInput.h",
         "src/Platform/OpenGL/OpenGLContext.h",
         "src/Renderer/IGraphicsContext.h",
+        "src/Renderer/Shader.h",
     ],
     copts = [
         "-IJelly/src",
