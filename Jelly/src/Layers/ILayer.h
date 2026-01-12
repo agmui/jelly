@@ -27,6 +27,11 @@ namespace jel {
         virtual void onUpdate() {}
 
         /**
+         * Note: this is run after onUpdate
+         */
+        virtual void onImGuiRender() {}
+
+        /**
          * Is interrupted based,
          * return true if the event is to be consumed and false if not
          */

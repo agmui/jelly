@@ -11,6 +11,7 @@
 #include "Layers/ILayer.h"
 #include "Layers/LayerStack.h"
 #include "Input.h"
+#include "ImGui/ImGuiLayer.h"
 
 
 namespace jel {
@@ -26,14 +27,13 @@ namespace jel {
         // Note: this function is interrupt based
         void onEvent(IEvent &event);
 
-        void pushLayer(const std::shared_ptr<ILayer> &layer);
-
         static inline Application &Get() { return *s_Instance; }
 
         inline IWindow& getWindow() { return *_Window.get(); }
 
     protected:
         std::shared_ptr<IWindow> _Window;
+        LayerStack m_LayerStack; // consider changing this to shared_ptr
 
         /**
          * When WindowCloseEvent is received
@@ -46,7 +46,7 @@ namespace jel {
         virtual bool onWindowClose(WindowCloseEvent &e);
 
     private:
-        LayerStack m_LayerStack;
+        std::shared_ptr<ImGuiLayer> _ImGuiLayer;
         static Application *s_Instance;// TODO: refactor application being a singleton out
     };
 

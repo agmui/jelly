@@ -9,6 +9,9 @@
 #include "Event/MouseEvent.h"
 #include "Event/KeyEvent.h"
 #include "Event/WindowEvent.h"
+#include "imgui.h"
+#include "imgui_impl_glfw.h"
+#include "imgui_impl_opengl3.h"
 #include "jlpch.h"
 
 namespace jel {
@@ -23,30 +26,16 @@ namespace jel {
 
         void onDetach() override;
 
-        void onUpdate() override;
+        void onImGuiRender() override;
 
-        bool onEvent(IEvent &event) override;
+        void begin() const;
+
+        void end() const;
 
     private:
-        bool onMouseButtonPressedEvent(MouseButtonPressEvent &e);
-
-        bool onMouseButtonReleasedEvent(MouseButtonReleaseEvent &e);
-
-        bool onMouseMoveEvent(MouseMoveEvent &e);
-
-        bool onMouseScrollEvent(MouseScrollEvent &e);
-
-        bool onKeyPressedEvent(KeyPressEvent &e);
-
-        bool onKeyReleasedEvent(KeyReleaseEvent &e);
-
-        bool onKeyTypedEvent(KeyTypedEvent& e);
-
-        bool onWindowResizeEvent(WindowResizeEvent &e);
-
-
-        float m_Time = 0;
-
+#ifdef JELLY_DEBUG
+        bool attached = false;
+#endif
     };
 
 } // jel

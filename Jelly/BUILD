@@ -17,10 +17,10 @@ precompiled_headers(
     main = "src/jlpch.h",
     deps = [
         ":JellyUtils",
+        "//Jelly/thirdparty:imgui",
         "//Jelly/thirdparty/glad",
         "@glfw",
         "@glm",
-        "@imgui",
     ],
     #    copts = [],
 )
@@ -34,7 +34,6 @@ cc_library(
         "src/Layers/LayerStack.cpp",
         "src/Platform/Linux/GLFWLinux.cpp",
         "src/Platform/Linux/LinuxInput.cpp",
-        "src/Platform/OpenGL/imgui_impl_opengl3.cpp",
     ],
     hdrs = [
         "src/Application.h",
@@ -54,7 +53,6 @@ cc_library(
         "src/Layers/LayerStack.h",
         "src/Platform/Linux/GLFWLinux.h",
         "src/Platform/Linux/LinuxInput.h",
-        "src/Platform/OpenGL/imgui_impl_opengl3.h",
     ],
     copts = [
         "-IJelly/src",

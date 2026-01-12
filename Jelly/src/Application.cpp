@@ -13,6 +13,8 @@ namespace jel {
         s_Instance = this;
         _Window = IWindow::createWindow(windowProps);
         _Window->setEventCallback([this](auto &&PH1) { onEvent(std::forward<decltype(PH1)>(PH1)); });
+        _ImGuiLayer = std::make_shared<ImGuiLayer>();
+        m_LayerStack.pushLayer(_ImGuiLayer);
     }
 
 
@@ -26,6 +28,11 @@ namespace jel {
 
             for (const auto &layer: m_LayerStack)
                 layer->onUpdate();
+
+            _ImGuiLayer->begin();
+            for (const auto &layer: m_LayerStack)
+                layer->onImGuiRender();
+            _ImGuiLayer->end();
 
             JEL_ENGINE_TRACE("{}", Input::getMouseX());
             _Window->onUpdate();
@@ -54,10 +61,6 @@ namespace jel {
 
     bool Application::onWindowClose(WindowCloseEvent &e) {
         return true;
-    }
-
-    void Application::pushLayer(const std::shared_ptr<ILayer> &layer) {
-        m_LayerStack.pushLayer(layer);
     }
 
 } // jel
