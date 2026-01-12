@@ -1,0 +1,4 @@
+[submodule "Jelly/thirdparty/imgui"]
+	path = Jelly/thirdparty/imgui
+	url = https://github.com/ocornut/imgui.git
+	branch = docking
