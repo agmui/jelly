@@ -34,7 +34,10 @@ cc_library(
         "src/Layers/LayerStack.cpp",
         "src/Platform/Linux/GLFWLinux.cpp",
         "src/Platform/Linux/LinuxInput.cpp",
+        "src/Platform/OpenGL/OpenGLBuffer.cpp",
         "src/Platform/OpenGL/OpenGLContext.cpp",
+        "src/Renderer/Buffer.cpp",
+        "src/Renderer/Renderer.cpp",
         "src/Renderer/Shader.cpp",
     ],
     hdrs = [
@@ -55,8 +58,11 @@ cc_library(
         "src/Layers/LayerStack.h",
         "src/Platform/Linux/GLFWLinux.h",
         "src/Platform/Linux/LinuxInput.h",
+        "src/Platform/OpenGL/OpenGLBuffer.h",
         "src/Platform/OpenGL/OpenGLContext.h",
+        "src/Renderer/Buffer.h",
         "src/Renderer/IGraphicsContext.h",
+        "src/Renderer/Renderer.h",
         "src/Renderer/Shader.h",
     ],
     copts = [
@@ -67,6 +73,7 @@ cc_library(
     defines = [
         "JELLY_DEBUG",
         "JEL_PLATFORM_LINUX",
+        "JEL_RENDERER_OPENGL",
     ],
     linkopts = [
         "-lm",
