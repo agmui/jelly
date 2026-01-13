@@ -15,6 +15,8 @@
 #include "Renderer/Buffer.h"
 #include "Renderer/IVertexArray.h"
 #include "Renderer/Shader.h"
+#include "Renderer/RenderCommand.h"
+#include "Renderer/Renderer.h"
 
 namespace jel {
 

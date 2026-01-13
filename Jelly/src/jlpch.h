@@ -21,8 +21,11 @@
 #include <algorithm>
 #include <thread>
 
-#include <glad/glad.h>
-#include <GLFW/glfw3.h> // must be after glad
+#ifdef JEL_PLATFORM_LINUX
+    #include <glad/glad.h>
+    #include <GLFW/glfw3.h> // must be after glad
+#endif
+#include <glm/glm.hpp>
 
 #include <imgui.h>
 #include <imgui_impl_glfw.h>

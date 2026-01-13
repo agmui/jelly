@@ -7,7 +7,6 @@
 
 #include <utility>
 
-#include "Renderer.h"
 #include "jlpch.h"
 
 namespace jel {
@@ -109,9 +108,9 @@ namespace jel {
 
         std::vector<BufferElements>::iterator end() { return m_Elements.end(); }
 
-        std::vector<BufferElements>::const_iterator begin() const { return m_Elements.begin(); }
+        [[nodiscard]] std::vector<BufferElements>::const_iterator begin() const { return m_Elements.begin(); }
 
-        std::vector<BufferElements>::const_iterator end() const { return m_Elements.end(); }
+        [[nodiscard]] std::vector<BufferElements>::const_iterator end() const { return m_Elements.end(); }
 
         [[nodiscard]] inline uint32_t getStride() const { return m_Stride; }
 

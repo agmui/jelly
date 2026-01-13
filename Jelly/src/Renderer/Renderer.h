@@ -5,23 +5,22 @@
 #ifndef JELLY_RENDERER_H
 #define JELLY_RENDERER_H
 
+#include "IVertexArray.h"
+#include "IRendererAPI.h"
+#include "RenderCommand.h"
 #include "jlpch.h"
 
 namespace jel {
 
-    enum class RendererAPI{
-        None = 0,
-        OpenGL = 1
-    };
-
     class Renderer {
     public:
-        inline static RendererAPI getAPI() {
-            return s_RenderAPI;
-        }
-    private:
-        static RendererAPI s_RenderAPI;
+        static void BeginScene();
 
+        static void EndScene();
+
+        static void Submit(const std::shared_ptr<IVertexArray> &vertexArray);
+
+        inline static IRendererAPI::API GetAPI() { return IRendererAPI::GetAPI(); }
     };
 
 } // jel

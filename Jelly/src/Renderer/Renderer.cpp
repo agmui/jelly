@@ -5,5 +5,14 @@
 #include "Renderer.h"
 
 namespace jel {
-    RendererAPI Renderer::s_RenderAPI = RendererAPI::OpenGL;
+    void Renderer::BeginScene() {
+    }
+
+    void Renderer::EndScene() {
+    }
+
+    void Renderer::Submit(const std::shared_ptr<IVertexArray> &vertexArray) {
+        vertexArray->bind();
+        RenderCommand::DrawIndexed(vertexArray);
+    }
 } // jel
