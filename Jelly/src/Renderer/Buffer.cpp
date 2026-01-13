@@ -4,7 +4,7 @@
 
 #include "Buffer.h"
 #ifdef JEL_RENDERER_OPENGL
-#include "Platform/OpenGL/OpenGLBuffer.h"
+    #include "Platform/OpenGL/OpenGLBuffer.h"
 #endif
 
 namespace jel {

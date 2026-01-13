@@ -18,6 +18,10 @@ namespace jel {
     }
 
     void OpenGLVertexBuffer::bind() const {
+#ifdef JELLY_DEBUG
+        JEL_ENGINE_ASSERT(++bind_count == 1,
+            "binding vertex buffer multiple times, did you add it to the wrong VertexArray instance?");
+#endif
         glBindBuffer(GL_ARRAY_BUFFER, m_RenderID);
     }
 
@@ -48,6 +52,10 @@ namespace jel {
     }
 
     void OpenGLIndexBuffer::bind() const {
+#ifdef JELLY_DEBUG
+        JEL_ENGINE_ASSERT(++bind_count == 1,
+                          "binding vertex buffer multiple times, did you add it to the wrong VertexArray instance?");
+#endif
         glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, m_RenderID);
     }
 

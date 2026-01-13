@@ -13,7 +13,7 @@
 #include "Input.h"
 #include "ImGui/ImGuiLayer.h"
 #include "Renderer/Buffer.h"
-
+#include "Renderer/IVertexArray.h"
 #include "Renderer/Shader.h"
 
 namespace jel {
@@ -48,10 +48,10 @@ namespace jel {
         virtual bool onWindowClose(WindowCloseEvent &e);
 
     private:
-        unsigned int m_VertexArray{};
-        std::unique_ptr<Shader> m_Shader;
-        std::shared_ptr<IVertexBuffer> m_VertexBuffer;
-        std::shared_ptr<IIndexBuffer> m_IndexBuffer;
+        std::shared_ptr<Shader> m_Shader;
+        std::shared_ptr<Shader> m_BlueShader;
+        std::shared_ptr<IVertexArray> m_VertexArray;
+        std::shared_ptr<IVertexArray> m_SquareVA;
 
         std::shared_ptr<ImGuiLayer> _ImGuiLayer;
         static Application *s_Instance;// TODO: refactor application being a singleton out

@@ -25,6 +25,9 @@ namespace jel {
     private:
         uint32_t m_RenderID{};
         BufferLayout m_Layout;
+#ifdef JELLY_DEBUG
+        mutable int bind_count = 0;
+#endif
     };
 
     class OpenGLIndexBuffer : public IIndexBuffer {
@@ -41,6 +44,9 @@ namespace jel {
     private:
         uint32_t m_RenderID{};
         uint32_t m_Count;
+#ifdef JELLY_DEBUG
+        mutable int bind_count = 0;
+#endif
     };
 
 } // jel
