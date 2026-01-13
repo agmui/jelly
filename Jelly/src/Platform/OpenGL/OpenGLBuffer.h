@@ -18,8 +18,13 @@ namespace jel {
 
         void unbind() const override;
 
+        const BufferLayout &getLayout() override;
+
+        void setLayout(const BufferLayout &layout) override;
+
     private:
         uint32_t m_RenderID{};
+        BufferLayout m_Layout;
     };
 
     class OpenGLIndexBuffer : public IIndexBuffer {
